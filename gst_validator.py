@@ -4,5 +4,6 @@ def validate_gstin(gstin):
     if re.match(pattern, gstin):
         return "GSTIN format is valid"
     return "Invalid GSTIN format"
-gstin = input("Enter GSTIN: ")
+if __name__ == "__main__":
+    gstin = input("Enter GSTIN:") 
 print(validate_gstin(gstin))
