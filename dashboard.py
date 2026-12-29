@@ -23,7 +23,7 @@ option = st.selectbox(
     [
         "GSTIN Validation",
         "GST Calculation",
-        "Duplicate Invoice Detection"
+        "Duplicate Invoice Detection",
         "CSV Invoice Upload"
     ]
 )
