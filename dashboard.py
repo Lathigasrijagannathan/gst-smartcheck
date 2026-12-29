@@ -1,4 +1,5 @@
 import streamlit as st
+from gst_validator import validate_gstin
 
 st.set_page_config(
     page_title="GST SmartCheck",
@@ -29,10 +30,10 @@ if option == "GSTIN Validation":
     gstin = st.text_input("Enter GSTIN")
 
     if st.button("Validate"):
-        if len(gstin) == 15:
-            st.success("GSTIN format length is valid")
+        if validate_gstin(gstin):
+            st.success("Valid GSTIN format")
         else:
-            st.error("Invalid GSTIN length")
+            st.error("Invalid GSTIN format")
 
 elif option == "GST Calculation":
     amount = st.number_input("Invoice Amount", min_value=0.0)
