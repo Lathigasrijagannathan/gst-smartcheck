@@ -5,4 +5,4 @@ def validate_gstin(gstin):
         return "GSTIN format is valid"
     return "Invalid GSTIN format"
 gstin = input("Enter GSTIN: ")
-print(Validate_gstin(gstin))
+print(validate_gstin(gstin))
