@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 from gst_validator import validate_gstin
 
 st.set_page_config(
@@ -56,7 +57,20 @@ elif option == "Duplicate Invoice Detection":
             if numbers.count(x) > 1
         ))
 
+                                     
+
         if duplicates:
             st.error(f"Duplicates found: {duplicates}")
+
         else:
             st.success("No duplicates found")
+elif option == "CSV Invoice Upload":
+    uploaded_file = st.file_uploader(
+        "Upload Invoice CSV",
+        type=["csv"]
+    )
+
+    if uploaded_file is not None:
+        df = pd.read_csv(uploaded_file)
+        st.write("Uploaded Invoice Data")
+        st.dataframe(df)
