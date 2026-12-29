@@ -6,4 +6,4 @@ def validate_gstin(gstin):
     return "Invalid GSTIN format"
 if __name__ == "__main__":
     gstin = input("Enter GSTIN:") 
-print(validate_gstin(gstin))
+    print(validate_gstin(gstin))
